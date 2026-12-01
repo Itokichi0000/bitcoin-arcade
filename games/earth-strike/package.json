@@ -1,0 +1,14 @@
+{
+  "name": "@bg/game-earth-strike",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "@bg/types": "*",
+    "@bg/ui": "*",
+    "three": "^0.187.0"
+  },
+  "devDependencies": {
+    "@types/three": "^0.187.0"
+  }
+}

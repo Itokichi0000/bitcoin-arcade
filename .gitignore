@@ -1,0 +1,17 @@
+node_modules/
+dist/
+.env
+.env.*
+!.env.example
+data/
+*.log
+.DS_Store
+apps/shell/public/mediapipe/
+
+# Blender の Python キャッシュ
+__pycache__/
+*.pyc
+
+# Claude の作業用フォルダ（worktree など）
+.claude/
+apps/shell/dist-web

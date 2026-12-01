@@ -1,0 +1,13 @@
+{
+  "name": "@bg/camera",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "dependencies": {
+    "@bg/types": "*",
+    "@mediapipe/tasks-vision": "^1.2.3"
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "name": "@bg/game-template",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "@bg/types": "*",
+    "@bg/ui": "*",
+    "phaser": "^3.90.0"
+  }
+}

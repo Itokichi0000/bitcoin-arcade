@@ -1,0 +1,180 @@
+{
+  "character": "bitty",
+  "size": [
+    512,
+    512
+  ],
+  "anchor": {
+    "x": 0.5,
+    "y": 0.92
+  },
+  "foot": {
+    "x": 256,
+    "y": 471
+  },
+  "center": {
+    "x": 256,
+    "y": 309
+  },
+  "note": "anchor/foot = 足もと（地面）の位置（左上原点）。center = 体の中心（標準ポーズ）。side-* は右向き。全ポーズ同じ縮尺。",
+  "frames": [
+    {
+      "name": "front-idle",
+      "file": "front-idle.webp",
+      "facing": "front"
+    },
+    {
+      "name": "front-happy",
+      "file": "front-happy.webp",
+      "facing": "front"
+    },
+    {
+      "name": "front-hurt",
+      "file": "front-hurt.webp",
+      "facing": "front"
+    },
+    {
+      "name": "front-surprised",
+      "file": "front-surprised.webp",
+      "facing": "front"
+    },
+    {
+      "name": "front-armsup",
+      "file": "front-armsup.webp",
+      "facing": "front"
+    },
+    {
+      "name": "front-crouch",
+      "file": "front-crouch.webp",
+      "facing": "front"
+    },
+    {
+      "name": "front-jump",
+      "file": "front-jump.webp",
+      "facing": "front"
+    },
+    {
+      "name": "front-look-left",
+      "file": "front-look-left.webp",
+      "facing": "front"
+    },
+    {
+      "name": "front-look-right",
+      "file": "front-look-right.webp",
+      "facing": "front"
+    },
+    {
+      "name": "front-look-up",
+      "file": "front-look-up.webp",
+      "facing": "front"
+    },
+    {
+      "name": "front-look-down",
+      "file": "front-look-down.webp",
+      "facing": "front"
+    },
+    {
+      "name": "side-run-0",
+      "file": "side-run-0.webp",
+      "facing": "right"
+    },
+    {
+      "name": "side-run-1",
+      "file": "side-run-1.webp",
+      "facing": "right"
+    },
+    {
+      "name": "side-run-2",
+      "file": "side-run-2.webp",
+      "facing": "right"
+    },
+    {
+      "name": "side-run-3",
+      "file": "side-run-3.webp",
+      "facing": "right"
+    },
+    {
+      "name": "side-run-4",
+      "file": "side-run-4.webp",
+      "facing": "right"
+    },
+    {
+      "name": "side-run-5",
+      "file": "side-run-5.webp",
+      "facing": "right"
+    },
+    {
+      "name": "side-run-6",
+      "file": "side-run-6.webp",
+      "facing": "right"
+    },
+    {
+      "name": "side-run-7",
+      "file": "side-run-7.webp",
+      "facing": "right"
+    },
+    {
+      "name": "side-jump",
+      "file": "side-jump.webp",
+      "facing": "right"
+    },
+    {
+      "name": "side-fall",
+      "file": "side-fall.webp",
+      "facing": "right"
+    },
+    {
+      "name": "side-flap-up",
+      "file": "side-flap-up.webp",
+      "facing": "right"
+    },
+    {
+      "name": "side-flap-down",
+      "file": "side-flap-down.webp",
+      "facing": "right"
+    },
+    {
+      "name": "three-quarter-idle",
+      "file": "three-quarter-idle.webp",
+      "facing": "three-quarter-right"
+    },
+    {
+      "name": "back",
+      "file": "back.webp",
+      "facing": "back"
+    }
+  ],
+  "animations": {
+    "run": [
+      "side-run-0",
+      "side-run-1",
+      "side-run-2",
+      "side-run-3",
+      "side-run-4",
+      "side-run-5",
+      "side-run-6",
+      "side-run-7"
+    ],
+    "flap": [
+      "side-flap-up",
+      "side-flap-down"
+    ]
+  },
+  "glb": {
+    "file": "bitty.glb",
+    "nodes": [
+      "body",
+      "brow_l",
+      "brow_r",
+      "eye_l",
+      "eye_r",
+      "nose",
+      "belly",
+      "hand_l",
+      "hand_r",
+      "foot_l",
+      "foot_r"
+    ],
+    "units": "1 = 体の半径。原点は足もと。+Y が上、キャラの正面は +Z"
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "name": "@bg/game-sample",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "@bg/types": "*",
+    "@bg/ui": "*"
+  }
+}

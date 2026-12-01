@@ -1,0 +1,13 @@
+{
+  "name": "@bg/ui",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "dependencies": {
+    "@fontsource/dotgothic16": "^5.3.1",
+    "@fontsource/m-plus-rounded-1c": "^5.3.0"
+  }
+}

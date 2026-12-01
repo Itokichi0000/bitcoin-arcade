@@ -1,0 +1,32 @@
+{
+  "name": "booth-games",
+  "private": true,
+  "type": "module",
+  "workspaces": [
+    "apps/*",
+    "packages/*",
+    "server",
+    "games/*"
+  ],
+  "scripts": {
+    "dev": "npm run dev -w @bg/shell --",
+    "dev:server": "npm run dev -w @bg/server",
+    "dev:all": "concurrently -k -n server,shell \"npm run dev:server\" \"VITE_PAY_MODE=server npm run dev -w @bg/shell\"",
+    "build": "npm run build -w @bg/shell",
+    "build:mock": "VITE_PAY_MODE=mock npm run build -w @bg/shell",
+    "booth": "node scripts/booth.mjs",
+    "start:server": "npm run start -w @bg/server",
+    "typecheck": "tsc --noEmit -p tsconfig.json",
+    "test": "npm run typecheck && vitest run",
+    "fetch:models": "node scripts/fetch-models.mjs",
+    "build:web": "node scripts/build-web.mjs"
+  },
+  "devDependencies": {
+    "concurrently": "^10.0.7",
+    "jsdom": "^31.0.1",
+    "typescript": "^7.0.2",
+    "vite": "^8.3.8",
+    "vitest": "^5.1.1",
+    "@types/node": "^26.6.7"
+  }
+}

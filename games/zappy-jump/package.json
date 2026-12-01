@@ -1,0 +1,11 @@
+{
+  "name": "@bg/game-zappy-jump",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "@bg/game-zappy-bitty": "*",
+    "@bg/types": "*",
+    "@bg/ui": "*"
+  }
+}
