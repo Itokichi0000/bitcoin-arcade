@@ -38,11 +38,13 @@ let state: string | null; // null なら 404
 let lastBody: any;
 let syncCount = 0;
 let deleteCalls = 0;
+let arkConnected: boolean | null | undefined;
 
 beforeEach(async () => {
   state = 'awaiting-payment';
   syncCount = 0;
   deleteCalls = 0;
+  arkConnected = true;
   fake = Fastify();
   fake.addHook('onRequest', async (req, reply) => {
     if (req.headers.authorization !== 'Bearer tok') return reply.code(401).send({ message: 'unauthorized' });
@@ -63,7 +65,10 @@ beforeEach(async () => {
     syncCount++;
     return {};
   });
-  fake.get('/api/v1/wallet', async () => ({ network: 'signet' }));
+  fake.get('/api/v1/wallet/connected', async (_req, reply) => {
+    if (arkConnected === null) return reply.code(422).send({ message: 'No wallet set' });
+    return { connected: arkConnected };
+  });
   fakeUrl = await fake.listen({ host: '127.0.0.1', port: 0 });
 });
 
@@ -92,8 +97,20 @@ describe('barkd アダプター', () => {
 
   it('トークンが違えば health で知らせ、請求書作成は失敗する', async () => {
     const a = new BarkdAdapter(fakeUrl, 'wrong');
-    expect(await a.health()).toMatchObject({ ok: false });
+    expect(await a.health()).toMatchObject({ ok: false, detail: expect.stringContaining('BARKD_TOKEN') });
     await expect(a.createInvoice(1, 'x')).rejects.toThrow(/401/);
+  });
+
+  it('ウォレットが作成され、Ark に接続してから OK になる', async () => {
+    const a = new BarkdAdapter(fakeUrl, 'tok');
+    arkConnected = null;
+    expect(await a.health()).toMatchObject({ ok: false, detail: expect.stringContaining('ウォレットが設定されていません') });
+    arkConnected = false;
+    expect(await a.health()).toMatchObject({ ok: false, detail: expect.stringContaining('Ark サーバーに接続できていません') });
+    arkConnected = undefined;
+    expect(await a.health()).toMatchObject({ ok: false, detail: expect.stringContaining('応答が不正') });
+    arkConnected = true;
+    expect(await a.health()).toMatchObject({ ok: true });
   });
 });
 

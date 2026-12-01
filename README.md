@@ -27,11 +27,11 @@ npm run booth -- --no-chrome
 
 ### Lightningで料金を受け取る
 
-1. [設定例](server/.env.example)を `server/.env` にコピーし、受け取り用ウォレットをつなぎます。Barkを使う場合は `PAY_ADAPTER=barkd` と `BARKD_URL`、`BARKD_TOKEN` を設定します。Nostr Wallet Connect（NWC）を使う場合は `PAY_ADAPTER=nwc` と `NWC_URL` を設定します。
-2. ゲームを起動し直し、管理画面の「設定」で決済の接続状況を確認します。
+1. Barkを使う場合は [Barkdのインストール](https://second.tech/docs/barkd/install)と[起動手順](https://second.tech/docs/barkd/start)に沿って、受け取り用のウォレットを作成または復元し、Arkに接続します。Barkd 0.9.0で動作を確認しています。
+2. [設定例](server/.env.example)を `server/.env` にコピーします。Barkの場合は `PAY_ADAPTER=barkd`、`BARKD_URL`、`BARKD_TOKEN` を設定します。Nostr Wallet Connect（NWC）の場合は `PAY_ADAPTER=nwc` と `NWC_URL` を設定します。ゲームを起動し直し、管理画面上部の決済ステータスを確認します。
 3. 「ゲーム」で対象の料金を設定し、「設定」の「無料モード」をオフにします。対象ゲームを選ぶと、Lightningの支払いQRコードが表示されます。
 
-ウォレット接続を設定していない場合は、模擬決済で動きます。詳しい仕組みと運用は [決済のドキュメント](docs/01_決済.md) を参照してください。
+`PAY_ADAPTER=mock`（初期設定）では模擬決済になります。Barkで「ウォレットが設定されていません」と表示されたらウォレットを作成または復元し、「Ark サーバーに接続できていません」と表示されたらBark側の接続状況を確認してください。詳しい仕組みと運用は [決済のドキュメント](docs/01_決済.md) を参照してください。
 
 ### 無料の静的Web版を配布する
 

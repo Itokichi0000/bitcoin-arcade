@@ -5,6 +5,7 @@
 //          払われずに終わった（取り消された）ものは 404
 //   DELETE /api/v1/lightning/receives/{payment_hash}（バージョンによっては常にエラー。失敗しても無視する）
 //   POST   /api/v1/wallet/sync/mailbox（入金の通知を取り込む。ポーリングの前に、間隔をあけて呼ぶ）
+//   GET    /api/v1/wallet/connected → { connected }。ウォレットが未作成なら 422
 // 認証は Authorization: Bearer <token>（`barkd --datadir <dir> secret show` で表示）。
 // 「支払い済み」は state === 'settled'。htlcs-ready〜delivering は「受け取り処理中」で、期限が来ても打ち切らない。
 import type { AdapterInvoiceStatus, PaymentAdapter } from './types.ts';
@@ -99,9 +100,13 @@ export class BarkdAdapter implements PaymentAdapter {
 
   async health() {
     try {
-      const res = await this.api('GET', '/api/v1/wallet');
+      const res = await this.api('GET', '/api/v1/wallet/connected');
       if (res.status === 401) return { ok: false, detail: 'barkd の認証トークンが違います（BARKD_TOKEN）' };
+      if (res.status === 422) return { ok: false, detail: 'barkd にウォレットが設定されていません。Bark で受け取り用ウォレットを作成または復元してください' };
       if (!res.ok) return { ok: false, detail: `barkd 応答 HTTP ${res.status}` };
+      const status = (await res.json()) as { connected?: boolean } | null;
+      if (status?.connected === false) return { ok: false, detail: 'Bark ウォレットが Ark サーバーに接続できていません' };
+      if (status?.connected !== true) return { ok: false, detail: 'barkd の接続状態を確認できません（応答が不正です）' };
       return { ok: true, detail: `barkd 接続OK（${this.url}）` };
     } catch (e) {
       return { ok: false, detail: `barkd に接続できません: ${(e as Error).message}` };
